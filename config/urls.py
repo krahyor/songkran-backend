@@ -1,8 +1,9 @@
 from django.conf import settings
+from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
-api_v1 = [path("", include("core.urls"))]
+api_v1 = [path("", include("core.urls")), path("", include("shop.urls"))]
 
 if settings.EXPOSE_API_DOCS:
     api_v1 += [
@@ -10,4 +11,8 @@ if settings.EXPOSE_API_DOCS:
         path("docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     ]
 
-urlpatterns = [path("api/v1/", include(api_v1))]
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("accounts/", include("rest_framework.urls")),
+    path("api/v1/", include(api_v1)),
+]

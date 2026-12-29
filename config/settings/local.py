@@ -10,6 +10,23 @@ DEBUG = True
 EXPOSE_API_DOCS = True
 SECRET_KEY = env.str("DJANGO_SECRET_KEY", default="") or get_random_secret_key()
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1", "[::1]"])
-DATABASES = {
-    "default": env.db("DJANGO_DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
+if "DJANGO_DATABASE_URL" in env.ENVIRON:
+    DATABASES = {"default": env.db("DJANGO_DATABASE_URL")}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": "songkran",
+            "USER": "songkran",
+            "PASSWORD": env.str("POSTGRES_PASSWORD"),
+            "HOST": "127.0.0.1",
+            "PORT": 5432,
+        }
+    }
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": env.str("DJANGO_REDIS_URL", default="redis://127.0.0.1:6379/0"),
+        "KEY_PREFIX": "songkran",
+    }
 }

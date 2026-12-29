@@ -7,10 +7,13 @@ dependencies = [
     "djangorestframework==3.18.3",
     "django-environ==0.14.0",
     "drf-spectacular==0.30.0",
+    "psycopg[binary]==3.3.6",
+    "redis>=8.2.1",
+    "pgvector>=0.5.1",
 ]
 
 [project.optional-dependencies]
-postgres = ["psycopg[binary]==3.3.6"]
+postgres = []
 
 [dependency-groups]
 dev = [
